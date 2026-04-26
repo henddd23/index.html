@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEP2POWER – Turning Every Step into Energy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sand: #F5F0E8;
+  --sand-deep: #E8DFD0;
+  --sand-dark: #C4B49A;
+  --cream: #FAF8F4;
+  --white: #FFFFFF;
+  --green: #4A8C6F;
+  --green-light: #7BBF9E;
+  --green-pale: #D4EDE2;
+  --blue: #5B8DB8;
+  --blue-light: #A8C8E8;
+  --blue-pale: #D6E9F5;
+  --text-dark: #1A2035;
+  --text-mid: #4A5568;
+  --text-light: #8A97A8;
+  --accent: #E8A44A;
+  --accent-light: #F5C878;
+  --glass-bg: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,255,255,0.8);
+  --shadow-soft: 0 8px 32px rgba(30,40,60,0.10);
+  --shadow-card: 0 4px 24px rgba(30,40,60,0.08);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(250,248,244,0.85);
+  border-bottom: 1px solid rgba(196,180,154,0.3);
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.2rem;
+  color: var(--text-dark); letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); display: inline-block;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)}
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  text-decoration: none; color: var(--text-mid);
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  padding-top: 64px;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--sand) 40%, var(--blue-pale) 100%);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; position: relative; overflow: hidden;
+}
+.hero-bg-circles {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--green-pale) 0%, transparent 70%);
+  animation: float-circle 8s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width: 500px; height: 500px; top: -100px; right: -100px; animation-delay: 0s; opacity: 0.6; }
+.hero-circle:nth-child(2) { width: 300px; height: 300px; bottom: 50px; left: -80px; animation-delay: 3s; opacity: 0.4; background: radial-gradient(circle, var(--blue-pale) 0%, transparent 70%); }
+.hero-circle:nth-child(3) { width: 200px; height: 200px; top: 30%; left: 20%; animation-delay: 1.5s; opacity: 0.3; }
+@keyframes float-circle {
+  0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-20px) scale(1.05)}
+}
+
+.hero-content {
+  text-align: center; z-index: 2; padding: 0 20px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 500; color: var(--green);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-soft);
+  animation: fade-up 0.8s ease both;
+}
+.hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse-dot 2s infinite; }
+
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 800; line-height: 0.95;
+  letter-spacing: -3px;
+  color: var(--text-dark);
+  animation: fade-up 0.8s 0.1s ease both;
+}
+.hero-title span { color: var(--green); }
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-mid); font-weight: 400;
+  margin: 16px 0 8px; letter-spacing: 0.5px;
+  animation: fade-up 0.8s 0.2s ease both;
+}
+.hero-instruction {
+  font-size: 0.85rem; color: var(--text-light);
+  margin-bottom: 40px;
+  animation: fade-up 0.8s 0.3s ease both;
+}
+.hero-instruction span {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(74,140,111,0.1);
+  border: 1px solid rgba(74,140,111,0.2);
+  padding: 4px 12px; border-radius: 100px;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* SIMULATOR AREA */
+.simulator-wrapper {
+  display: flex; gap: 32px; align-items: flex-start;
+  max-width: 900px; width: 100%;
+  animation: fade-up 0.8s 0.4s ease both;
+  padding: 0 16px;
+}
+
+/* MAT */
+.mat-container {
+  flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px;
+}
+
+.mat-scene {
+  position: relative;
+  width: 320px; height: 200px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.mat-scene:hover .mat-top { box-shadow: 0 0 40px rgba(74,140,111,0.25); }
+
+.mat-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(145deg, #3A6B52, #2E5440, #4A8C6F);
+  border-radius: 18px 18px 14px 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.12s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.3s;
+  box-shadow: 0 8px 0 #1E3D2E, 0 10px 20px rgba(30,61,46,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  overflow: hidden;
+}
+
+.mat-top.compressed {
+  transform: translateY(5px) scaleY(0.97);
+  box-shadow: 0 3px 0 #1E3D2E, 0 5px 10px rgba(30,61,46,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+/* Texture lines on mat */
+.mat-top::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 24px);
+  border-radius: inherit;
+}
+.mat-top::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 24px);
+  border-radius: inherit;
+}
+
+/* Piezo discs visible through mat */
+.mat-piezo-layer {
+  position: absolute; top: 0; left: 0; right: 0; height: 160px;
+  display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(2,1fr);
+  gap: 12px; padding: 20px;
+  pointer-events: none;
+}
+.piezo-disc {
+  background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transition: all 0.15s;
+}
+.piezo-disc.active {
+  background: radial-gradient(circle at 40% 35%, rgba(255,220,80,0.8), rgba(255,180,30,0.4));
+  border-color: rgba(255,220,80,0.6);
+  box-shadow: 0 0 12px rgba(255,200,60,0.6);
+}
+
+/* Bottom layers */
+.mat-mid {
+  position: absolute; bottom: 30px; left: 8px; right: 8px;
+  height: 14px;
+  background: linear-gradient(90deg, #1A2E25, #243D30, #1A2E25);
+  border-radius: 4px;
+  box-shadow: 0 4px 0 #0F1D16, inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.mat-bottom {
+  position: absolute; bottom: 0; left: 16px; right: 16px;
+  height: 30px;
+  background: linear-gradient(90deg, #2A3F35, #3A5448);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Layer labels */
+.mat-labels {
+  position: absolute; right: -110px; top: 0; height: 160px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  pointer-events: none;
+}
+.mat-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.68rem; color: var(--text-mid); white-space: nowrap;
+}
+.mat-label::before {
+  content: ''; width: 20px; height: 1px; background: var(--sand-dark);
+}
+
+/* Glow effect on press */
+.press-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,60,0.7) 0%, rgba(255,180,30,0.3) 40%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.4s;
+  width: 100px; height: 100px;
+}
+.press-glow.active { transform: translate(-50%,-50%) scale(1); opacity: 0; }
+
+/* Energy wave */
+.energy-wave {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255,220,60,0.5);
+  pointer-events: none;
+  transform: translate(-50%,-50%) scale(0);
+  opacity: 1;
+}
+.energy-wave.animate {
+  animation: wave-out 0.6s ease-out forwards;
+}
+@keyframes wave-out {
+  0% { transform: translate(-50%,-50%) scale(0); opacity: 0.8; width: 20px; height: 20px; }
+  100% { transform: translate(-50%,-50%) scale(1); opacity: 0; width: 140px; height: 140px; }
+}
+
+/* Energy flow canvas */
+.energy-flow-canvas {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+}
+
+/* MAT CAPTION */
+.mat-caption {
+  text-align: center;
+}
+.mat-caption-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* DASHBOARD */
+.dashboard {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.dash-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.dash-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+.dash-label {
+  font-size: 0.7rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--text-light); margin-bottom: 6px;
+}
+.dash-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--text-dark); line-height: 1;
+}
+.dash-value .unit { font-size: 1rem; color: var(--text-mid); margin-left: 4px; }
+
+.dash-status {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 500;
+  background: rgba(74,140,111,0.12);
+  border: 1px solid rgba(74,140,111,0.25);
+  color: var(--green);
+}
+.dash-status.idle {
+  background: rgba(138,151,168,0.1);
+  border-color: rgba(138,151,168,0.2);
+  color: var(--text-light);
+}
+.dash-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); animation: pulse-dot 1.5s infinite;
+}
+.dash-status.idle .dash-status-dot { background: var(--text-light); animation: none; }
+
+/* Battery bar */
+.battery-bar-outer {
+  background: var(--sand-deep);
+  border-radius: 100px; height: 10px;
+  overflow: hidden; margin-top: 8px; position: relative;
+}
+.battery-bar-inner {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--green-light) 100%);
+  transition: width 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+  position: relative;
+}
+.battery-bar-inner::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+  animation: shimmer 2s infinite;
+}
+@keyframes shimmer { 0%{transform:translateX(-40px)} 100%{transform:translateX(40px)} }
+
+.voltage-flash {
+  font-size: 0.75rem; color: var(--green);
+  font-weight: 600; opacity: 0;
+  transition: opacity 0.3s;
+  margin-top: 4px; min-height: 18px;
+}
+.voltage-flash.show { opacity: 1; animation: flash-fade 1.5s ease forwards; }
+@keyframes flash-fade { 0%{opacity:1} 70%{opacity:1} 100%{opacity:0} }
+
+/* Energy flow viz */
+.energy-flow-viz {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-card);
+  flex: 1;
+}
+.flow-canvas-wrap {
+  height: 64px; position: relative; margin-top: 8px;
+}
+canvas.flow-canvas {
+  width: 100%; height: 100%;
+}
+
+/* ENERGY PARTICLES */
+.particle-canvas {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.6;
+}
+
+/* SECTIONS */
+.section {
+  padding: 100px 5%;
+  max-width: 1200px; margin: 0 auto;
+}
+.section-header {
+  margin-bottom: 56px;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--green);
+  background: var(--green-pale);
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--text-dark);
+}
+.section-title em { color: var(--green); font-style: normal; }
+.section-desc {
+  font-size: 1.05rem; color: var(--text-mid);
+  max-width: 560px; line-height: 1.7;
+  margin-top: 12px;
+}
+
+/* ABOUT */
+#about { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.about-cards { display: flex; flex-direction: column; gap: 16px; }
+.about-card {
+  background: var(--sand);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1px solid var(--sand-deep);
+  display: flex; gap: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.about-card:hover { transform: translateX(6px); box-shadow: var(--shadow-card); }
+.about-card-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: var(--green-pale);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+}
+.about-card-body h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem; font-weight: 700; margin-bottom: 6px;
+}
+.about-card-body p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+/* HOW IT WORKS */
+#how { background: var(--cream); }
+.flow-steps {
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; padding: 20px 0;
+}
+.flow-step {
+  flex: 0 0 auto;
+  text-align: center;
+  width: 160px;
+}
+.flow-step-icon {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s;
+}
+.flow-step-icon:hover { transform: scale(1.1); }
+.flow-step:nth-child(odd) .flow-step-icon { background: linear-gradient(135deg, var(--green-pale), var(--sand)); border: 2px solid var(--green-light); }
+.flow-step:nth-child(even) .flow-step-icon { background: linear-gradient(135deg, var(--blue-pale), var(--sand)); border: 2px solid var(--blue-light); }
+
+.flow-step-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); }
+.flow-step-desc { font-size: 0.75rem; color: var(--text-mid); margin-top: 4px; line-height: 1.4; }
+.flow-arrow {
+  flex: 0 0 auto; width: 40px; display: flex; align-items: center; justify-content: center;
+  padding-bottom: 30px;
+}
+.flow-arrow svg { opacity: 0.35; }
+
+/* MATERIALS */
+#materials { background: var(--white); }
+.materials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.material-card {
+  background: var(--cream);
+  border: 1px solid var(--sand-deep);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.material-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.material-card:hover::before { transform: scaleX(1); }
+.material-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+.material-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem; font-weight: 800;
+  color: var(--sand-deep); line-height: 1;
+  margin-bottom: 12px;
+}
+.material-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+.material-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.5; }
+
+/* LAYERED DIAGRAM */
+.layer-diagram {
+  background: var(--sand);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-top: 40px;
+  border: 1px solid var(--sand-deep);
+}
+.layer-diagram-title {
+  font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+  margin-bottom: 24px; color: var(--text-mid); text-transform: uppercase; letter-spacing: 1px;
+}
+.layers { display: flex; flex-direction: column; gap: 3px; }
+.layer {
+  display: flex; align-items: center; gap: 16px;
+  border-radius: 10px; padding: 14px 20px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.layer:hover { transform: scale(1.01); box-shadow: var(--shadow-card); }
+.layer-1 { background: linear-gradient(90deg,#3A6B52,#4A8C6F); color: #fff; }
+.layer-2 { background: linear-gradient(90deg,#5B8DB8,#7EB5D8); color: #fff; }
+.layer-3 { background: linear-gradient(90deg,#8A7A5A,#A8956F); color: #fff; }
+.layer-4 { background: linear-gradient(90deg,#2E5440,#3A6B52); color: #fff; }
+.layer-icon { font-size: 1.2rem; }
+.layer-text h5 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; }
+.layer-text p { font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
+
+/* SUSTAINABILITY */
+#sustainability {
+  background: linear-gradient(135deg, #1A2E25 0%, #2A4A38 100%);
+  color: var(--white);
+  padding: 100px 5%;
+}
+#sustainability .section-header { margin-bottom: 56px; }
+#sustainability .section-title { color: var(--white); }
+#sustainability .section-title em { color: var(--green-light); }
+#sustainability .section-desc { color: rgba(255,255,255,0.65); }
+#sustainability .section-tag { background: rgba(123,191,158,0.2); color: var(--green-light); }
+.sustain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 1200px; margin: 0 auto; }
+.sustain-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.sustain-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+.sustain-card-icon { font-size: 2rem; margin-bottom: 16px; }
+.sustain-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+.sustain-card p { font-size: 0.88rem; color: rgba(255,255,255,0.65); line-height: 1.7; }
+.sdg-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.sdg-pill {
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.72rem; font-weight: 600;
+  background: rgba(123,191,158,0.2); color: var(--green-light);
+  border: 1px solid rgba(123,191,158,0.3);
+}
+
+/* RESULTS */
+#results { background: var(--cream); }
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.result-card {
+  background: var(--white);
+  border: 1px solid var(--sand-deep);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.result-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+.result-number {
+  font-family: 'Syne', sans-serif;
+  font-size: 3.5rem; font-weight: 800;
+  color: var(--green); line-height: 1;
+  margin-bottom: 8px;
+}
+.result-label { font-size: 0.9rem; color: var(--text-mid); font-weight: 500; }
+.result-desc { font-size: 0.8rem; color: var(--text-light); margin-top: 6px; line-height: 1.5; }
+
+/* FUTURE */
+#future { background: var(--white); }
+.future-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.future-card {
+  background: var(--sand);
+  border: 1px solid var(--sand-deep);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: all 0.3s;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.future-card:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
+.future-card-icon {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--green-pale), var(--blue-pale));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+.future-card h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+.future-card p { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; }
+
+/* TEAM */
+#team { background: var(--sand); }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.team-card {
+  background: var(--white);
+  border: 1px solid var(--sand-deep);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.team-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-soft); }
+.team-avatar {
+  width: 70px; height: 70px;
+  border-radius: 50%; margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+  color: var(--white);
+}
+.team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+.team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, var(--blue), var(--blue-light)); }
+.team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #C4784A, #E8A46A); }
+.team-card:nth-child(4) .team-avatar { background: linear-gradient(135deg, #8A5B8A, #B88AB8); }
+.team-name { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; }
+.team-role { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+
+/* FOOTER */
+footer {
+  background: var(--text-dark);
+  color: rgba(255,255,255,0.5);
+  text-align: center; padding: 40px 5%;
+  font-size: 0.82rem;
+}
+footer strong { color: rgba(255,255,255,0.9); font-family: 'Syne', sans-serif; }
+
+/* SCROLL ANIMATIONS */
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .simulator-wrapper { flex-direction: column; align-items: center; }
+  .mat-labels { display: none; }
+  .about-grid, .sustain-grid, .results-grid, .team-grid { grid-template-columns: 1fr; }
+  .flow-step { width: 120px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    STEP2POWER
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="#materials">Materials</a>
+    <a href="#sustainability">Sustainability</a>
+    <a href="#team">Team</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circles">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Smart City Energy Innovation</div>
+    <h1 class="hero-title">STEP<span>2</span>POWER</h1>
+    <p class="hero-subtitle">Turning Every Step into Energy</p>
+    <p class="hero-instruction">
+      <span>👆 Click the mat to generate energy</span>
+    </p>
+
+    <div class="simulator-wrapper">
+      <!-- MAT -->
+      <div class="mat-container">
+        <div class="mat-scene" id="matScene" onclick="handleStep(event)">
+          <div class="mat-top" id="matTop">
+            <div class="mat-piezo-layer" id="piezoLayer">
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+              <div class="piezo-disc"></div>
+            </div>
+            <!-- Glow and wave elements added via JS -->
+          </div>
+          <div class="mat-mid"></div>
+          <div class="mat-bottom"></div>
+
+          <!-- Static layer labels -->
+          <div class="mat-labels">
+            <div class="mat-label" style="margin-top:10px;">Rubber / Vinyl top</div>
+            <div class="mat-label" style="margin-top:30px;">Piezo disc array</div>
+            <div class="mat-label" style="margin-top:40px;">Resin support</div>
+            <div class="mat-label" style="margin-bottom:4px;">Base substrate</div>
+          </div>
+        </div>
+        <div class="mat-caption">
+          <div class="mat-caption-title">Piezoelectric Energy Mat</div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="dashboard">
+        <div class="dash-card">
+          <div class="dash-label">Status</div>
+          <div id="statusBadge" class="dash-status idle">
+            <span class="dash-status-dot"></span>
+            <span id="statusText">Idle — Waiting for step</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="dash-card">
+            <div class="dash-label">Step Count</div>
+            <div class="dash-value" id="stepCount">0</div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-label">Voltage</div>
+            <div class="dash-value" id="voltageVal">0.0<span class="unit">V</span></div>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-label">Energy Stored</div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px;">
+            <div class="dash-value" id="energyVal">0<span class="unit">%</span></div>
+            <div class="voltage-flash" id="voltageFlash">+0.0V generated</div>
+          </div>
+          <div class="battery-bar-outer">
+            <div class="battery-bar-inner" id="batteryBar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="energy-flow-viz">
+          <div class="dash-label">Live Energy Flow</div>
+          <div class="flow-canvas-wrap">
+            <canvas class="flow-canvas" id="flowCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background particle canvas -->
+  <canvas class="particle-canvas" id="particleCanvas"></canvas>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="padding:100px 5%;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">About the Project</div>
+      <h2 class="section-title">Energy hidden beneath <em>every footstep</em></h2>
+      <p class="section-desc">STEP2POWER is a smart-city innovation that harvests electrical energy from human foot traffic using piezoelectric technology — designed for high-traffic urban environments like Msheireb Downtown Doha.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-cards reveal">
+        <div class="about-card">
+          <div class="about-card-icon">⚡</div>
+          <div class="about-card-body">
+            <h4>Piezoelectric Conversion</h4>
+            <p>When pressure is applied to piezoelectric crystals, they generate a voltage. Our mat stacks multiple disc arrays to maximize energy output per step.</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🏙️</div>
+          <div class="about-card-body">
+            <h4>Designed for Msheireb</h4>
+            <p>Inspired by the world's first smart sustainable downtown, our tiles are engineered for pedestrian plazas, transit hubs, and high-footfall corridors.</p>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">🔋</div>
+          <div class="about-card-body">
+            <h4>Energy Storage System</h4>
+            <p>Generated voltage is rectified and stored in capacitors, then used to power low-energy sensors, LED lighting, or fed into the smart grid.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="padding-left:32px;">
+        <div style="background:linear-gradient(135deg,var(--green-pale),var(--blue-pale));border-radius:var(--radius-lg);padding:40px;height:100%;display:flex;flex-direction:column;justify-content:center;min-height:320px;">
+          <div style="font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--green);line-height:1;">8,000+</div>
+          <div style="font-size:1.1rem;font-weight:500;color:var(--text-dark);margin:8px 0;">Daily Pedestrians</div>
+          <div style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;margin-bottom:24px;">At peak hours in Msheireb Downtown, thousands of steps could power hundreds of smart city sensors continuously.</div>
+          <div style="display:flex;gap:16px;">
+            <div style="text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--blue);">~5V</div>
+              <div style="font-size:0.75rem;color:var(--text-mid);">Per press</div>
+            </div>
+            <div style="width:1px;background:var(--sand-deep);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--green);">Zero</div>
+              <div style="font-size:0.75rem;color:var(--text-mid);">Carbon input</div>
+            </div>
+            <div style="width:1px;background:var(--sand-deep);"></div>
+            <div style="text-align:center;">
+              <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);">24/7</div>
+              <div style="font-size:0.75rem;color:var(--text-mid);">Operation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="padding:100px 5%;background:var(--cream);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">How It Works</div>
+      <h2 class="section-title">From footstep to <em>electricity</em></h2>
+      <p class="section-desc">A seamless five-stage process converts mechanical pressure into usable electrical energy in milliseconds.</p>
+    </div>
+    <div class="flow-steps reveal">
+      <div class="flow-step">
+        <div class="flow-step-icon">👣</div>
+        <div class="flow-step-title">Step</div>
+        <div class="flow-step-desc">Pedestrian applies weight to mat surface</div>
+      </div>
+      <div class="flow-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-icon">⬇️</div>
+        <div class="flow-step-title">Pressure</div>
+        <div class="flow-step-desc">Mechanical force compresses piezo disc array</div>
+      </div>
+      <div class="flow-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🔬</div>
+        <div class="flow-step-title">Piezo Effect</div>
+        <div class="flow-step-desc">Crystal lattice deforms → voltage generated</div>
+      </div>
+      <div class="flow-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-icon">⚡</div>
+        <div class="flow-step-title">Electricity</div>
+        <div class="flow-step-desc">AC signal rectified to DC current</div>
+      </div>
+      <div class="flow-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="flow-step">
+        <div class="flow-step-icon">🔋</div>
+        <div class="flow-step-title">Storage</div>
+        <div class="flow-step-desc">Energy stored in capacitor / battery system</div>
+      </div>
+    </div>
+
+    <!-- Arduino system note -->
+    <div class="reveal" style="margin-top:48px;background:var(--white);border:1px solid var(--sand-deep);border-radius:var(--radius-lg);padding:32px;display:flex;gap:24px;align-items:center;">
+      <div style="font-size:2.5rem;flex-shrink:0;">🤖</div>
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;">Arduino Control System</h3>
+        <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.7;">An Arduino microcontroller monitors step count, measures voltage output in real-time, controls the charging circuit, and transmits data to a display module. It enables step detection accuracy above 95% and provides live feedback on energy generation status.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section id="materials" style="padding:100px 5%;background:var(--white);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">Materials & Design</div>
+      <h2 class="section-title">Built from <em>sustainable</em> components</h2>
+      <p class="section-desc">Every material was chosen for durability, conductivity, and environmental impact. Recycled materials form a significant part of our design.</p>
+    </div>
+    <div class="materials-grid reveal">
+      <div class="material-card">
+        <div class="material-num">01</div>
+        <div class="material-name">Piezoelectric Discs</div>
+        <div class="material-desc">Lead zirconate titanate (PZT) ceramic discs arranged in a 4×2 array, generating voltage when mechanically deformed.</div>
+      </div>
+      <div class="material-card">
+        <div class="material-num">02</div>
+        <div class="material-name">Resin Casting Layer</div>
+        <div class="material-desc">Protective epoxy resin encapsulates the piezo array, providing structural support and electrical insulation.</div>
+      </div>
+      <div class="material-card">
+        <div class="material-num">03</div>
+        <div class="material-name">Recycled Plastic Gloves</div>
+        <div class="material-desc">Upcycled rubber gloves form flexible gasket layers, reducing waste while providing cushioning and weatherproofing.</div>
+      </div>
+      <div class="material-card">
+        <div class="material-num">04</div>
+        <div class="material-name">Arduino Nano System</div>
+        <div class="material-desc">Microcontroller handles signal processing, step counting, voltage measurement, and real-time data output to display.</div>
+      </div>
+      <div class="material-card">
+        <div class="material-num">05</div>
+        <div class="material-name">Capacitor Array</div>
+        <div class="material-desc">Electrolytic capacitors store harvested charge, with a full-bridge rectifier converting AC piezo output to stable DC.</div>
+      </div>
+      <div class="material-card">
+        <div class="material-num">06</div>
+        <div class="material-name">Vinyl Top Surface</div>
+        <div class="material-desc">Heavy-duty non-slip vinyl provides a durable walking surface while efficiently transmitting pressure to the piezo layer below.</div>
+      </div>
+    </div>
+
+    <!-- Layer diagram -->
+    <div class="layer-diagram reveal">
+      <div class="layer-diagram-title">Material Layer Stack</div>
+      <div class="layers">
+        <div class="layer layer-1">
+          <div class="layer-icon">♻️</div>
+          <div class="layer-text"><h5>Top Layer — Recycled Plastic (Gloves)</h5><p>Upcycled plastic gloves · flexible, durable walking surface · transmits pressure downward to piezo layer</p></div>
+        </div>
+        <div class="layer layer-2">
+          <div class="layer-icon">⚡</div>
+          <div class="layer-text"><h5>Piezoelectric Disc Layer</h5><p>PZT discs generate voltage on compression · converts mechanical step force directly into electrical energy</p></div>
+        </div>
+        <div class="layer layer-3">
+          <div class="layer-icon">♻️</div>
+          <div class="layer-text"><h5>Bottom Layer — Recycled Plastic with Resin</h5><p>Second upcycled plastic layer cast with epoxy resin · rigid support structure · encapsulates wiring and capacitor connections</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section id="sustainability">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">Sustainability</div>
+      <h2 class="section-title">Clean energy from <em>human movement</em></h2>
+      <p class="section-desc">STEP2POWER aligns with Qatar's national vision and global sustainable development goals by generating emission-free energy from daily human activity.</p>
+    </div>
+    <div class="sustain-grid reveal">
+      <div class="sustain-card">
+        <div class="sustain-card-icon">🌿</div>
+        <h3>Zero Carbon Generation</h3>
+        <p>Our system harvests kinetic energy that would otherwise be wasted. No fuel, no emissions, no moving parts that wear — just clean energy from footsteps.</p>
+      </div>
+      <div class="sustain-card">
+        <div class="sustain-card-icon">♻️</div>
+        <h3>Plastic Waste Upcycling</h3>
+        <p>Recycled plastic gloves diverted from landfill are repurposed as gasket and buffer layers, demonstrating a circular economy approach in hardware design.</p>
+      </div>
+      <div class="sustain-card">
+        <div class="sustain-card-icon">🏗️</div>
+        <h3>Qatar Vision 2030</h3>
+        <p>Supporting Qatar's national pillars of sustainable development and human development through youth-led innovation in clean energy infrastructure.</p>
+        <div class="sdg-pills">
+          <span class="sdg-pill">Environmental Dev.</span>
+          <span class="sdg-pill">Human Dev.</span>
+          <span class="sdg-pill">Economic Dev.</span>
+        </div>
+      </div>
+      <div class="sustain-card">
+        <div class="sustain-card-icon">🎯</div>
+        <h3>UN Sustainable Development Goals</h3>
+        <p>Directly addressing three UN SDGs through accessible, scalable renewable energy generation embedded in everyday urban infrastructure.</p>
+        <div class="sdg-pills">
+          <span class="sdg-pill">SDG 7 — Clean Energy</span>
+          <span class="sdg-pill">SDG 11 — Smart Cities</span>
+          <span class="sdg-pill">SDG 13 — Climate Action</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" style="padding:100px 5%;background:var(--cream);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">Results</div>
+      <h2 class="section-title">Measured. Tested. <em>Proven.</em></h2>
+      <p class="section-desc">Laboratory tests confirmed the system's ability to generate measurable, consistent voltage output across hundreds of step cycles.</p>
+    </div>
+    <div class="results-grid reveal">
+      <div class="result-card">
+        <div class="result-number">~5V</div>
+        <div class="result-label">Peak Voltage Output</div>
+        <div class="result-desc">Measured per step press in controlled lab conditions with 8 piezo discs in parallel configuration</div>
+      </div>
+      <div class="result-card">
+        <div class="result-number">95%+</div>
+        <div class="result-label">Step Detection Accuracy</div>
+        <div class="result-desc">Arduino-based counting system correctly identified and logged over 95% of all foot pressure events</div>
+      </div>
+      <div class="result-card">
+        <div class="result-number">Stable</div>
+        <div class="result-label">System Performance</div>
+        <div class="result-desc">No degradation observed across 200+ consecutive press cycles. Capacitor charging remained consistent throughout testing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future" style="padding:100px 5%;background:var(--white);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-tag">Future Roadmap</div>
+      <h2 class="section-title">Scaling to the <em>city</em></h2>
+      <p class="section-desc">The prototype demonstrates proof of concept. The next phase scales to full urban deployment.</p>
+    </div>
+    <div class="future-grid reveal">
+      <div class="future-card">
+        <div class="future-card-icon">📐</div>
+        <div>
+          <h4>Larger Tile Arrays</h4>
+          <p>Scale from 30×30cm prototype to 60×60cm interlocking modular tiles for seamless installation in any floor surface.</p>
+        </div>
+      </div>
+      <div class="future-card">
+        <div class="future-card-icon">🔋</div>
+        <div>
+          <h4>Higher Energy Density</h4>
+          <p>Advanced PVDF polymer piezo materials and multilayer stacking designs to increase output by an estimated 3–5×.</p>
+        </div>
+      </div>
+      <div class="future-card">
+        <div class="future-card-icon">🚇</div>
+        <div>
+          <h4>Doha Metro Integration</h4>
+          <p>Pilot installation at high-traffic metro entrances to power platform lighting and ticketing systems entirely from passenger steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="padding:100px 5%;background:var(--sand);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-header reveal" style="text-align:center;">
+      <div class="section-tag">The Team</div>
+      <h2 class="section-title">Student innovators behind <em>STEP2POWER</em></h2>
+    </div>
+    <div class="team-grid reveal">
+      <div class="team-card">
+        <div class="team-avatar">HA</div>
+        <div class="team-name">Hend Al-Naimi</div>
+        <div class="team-role">Project Lead & System Design</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">FA</div>
+        <div class="team-name">Fatima Al-Abdulla</div>
+        <div class="team-role">Electronics & Arduino</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AS</div>
+        <div class="team-name">Aisha Sami</div>
+        <div class="team-role">Materials & Research</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">GH</div>
+        <div class="team-name">Ghazlan Haji</div>
+        <div class="team-role">Testing & Analysis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>STEP2POWER</strong><br>
+  <span style="margin-top:8px;display:block;">Turning Every Step into Energy · Msheireb Innovation Project · Qatar 2025</span>
+  <span style="margin-top:4px;display:block;">Supporting Qatar Vision 2030 · SDG 7 · SDG 11 · SDG 13</span>
+</footer>
+
+<script>
+// ===================== SIMULATOR STATE =====================
+let steps = 0;
+let voltage = 0;
+let energy = 0;
+let isGenerating = false;
+let idleTimer = null;
+
+// ===================== AUDIO (Web Audio API) =====================
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+function playStepSound() {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+  osc.connect(gainNode); gainNode.connect(audioCtx.destination);
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.15);
+  gainNode.gain.setValueAtTime(0.18, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+  osc.start(audioCtx.currentTime);
+  osc.stop(audioCtx.currentTime + 0.25);
+
+  const osc2 = audioCtx.createOscillator();
+  const g2 = audioCtx.createGain();
+  osc2.connect(g2); g2.connect(audioCtx.destination);
+  osc2.type = 'square';
+  osc2.frequency.setValueAtTime(440, audioCtx.currentTime);
+  osc2.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.08);
+  g2.gain.setValueAtTime(0.04, audioCtx.currentTime);
+  g2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+  osc2.start(audioCtx.currentTime);
+  osc2.stop(audioCtx.currentTime + 0.12);
+}
+
+// ===================== STEP HANDLER =====================
+function handleStep(event) {
+  initAudio();
+  playStepSound();
+  steps++;
+  const voltageGen = 0.15 + Math.random() * 0.25;
+  voltage = Math.min(5.0, voltage + voltageGen);
+  energy = Math.min(100, energy + voltageGen * 8);
+
+  // Update UI
+  document.getElementById('stepCount').textContent = steps;
+  document.getElementById('voltageVal').innerHTML = voltage.toFixed(1) + '<span class="unit">V</span>';
+  document.getElementById('energyVal').innerHTML = Math.round(energy) + '<span class="unit">%</span>';
+  document.getElementById('batteryBar').style.width = energy + '%';
+
+  // Flash
+  const flash = document.getElementById('voltageFlash');
+  flash.textContent = '+' + voltageGen.toFixed(2) + 'V generated';
+  flash.classList.remove('show');
+  void flash.offsetWidth;
+  flash.classList.add('show');
+
+  // Status
+  const badge = document.getElementById('statusBadge');
+  const text = document.getElementById('statusText');
+  badge.classList.remove('idle');
+  text.textContent = 'Generating — Piezo active';
+  isGenerating = true;
+
+  // Mat press animation
+  const mat = document.getElementById('matTop');
+  mat.classList.add('compressed');
+  setTimeout(() => mat.classList.remove('compressed'), 150);
+
+  // Activate random piezo discs
+  const discs = document.querySelectorAll('.piezo-disc');
+  const count = Math.floor(Math.random() * 4) + 3;
+  const indices = [];
+  while (indices.length < count) {
+    const i = Math.floor(Math.random() * 8);
+    if (!indices.includes(i)) indices.push(i);
+  }
+  discs.forEach(d => d.classList.remove('active'));
+  indices.forEach(i => discs[i].classList.add('active'));
+  setTimeout(() => discs.forEach(d => d.classList.remove('active')), 300);
+
+  // Glow & wave at click position
+  const rect = document.getElementById('matTop').getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  createGlow(x, y);
+  createWave(x, y);
+
+  // Add energy particle
+  addEnergyParticle();
+
+  // Flow canvas pulse
+  addFlowPulse();
+
+  // Reset idle
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => {
+    badge.classList.add('idle');
+    text.textContent = 'Idle — Waiting for step';
+    isGenerating = false;
+  }, 2000);
+}
+
+function createGlow(x, y) {
+  const glow = document.createElement('div');
+  glow.className = 'press-glow';
+  glow.style.left = x + 'px';
+  glow.style.top = y + 'px';
+  document.getElementById('matTop').appendChild(glow);
+  requestAnimationFrame(() => {
+    glow.classList.add('active');
+    setTimeout(() => glow.remove(), 500);
+  });
+}
+
+function createWave(x, y) {
+  for (let i = 0; i < 2; i++) {
+    setTimeout(() => {
+      const wave = document.createElement('div');
+      wave.className = 'energy-wave';
+      wave.style.left = x + 'px';
+      wave.style.top = y + 'px';
+      document.getElementById('matTop').appendChild(wave);
+      requestAnimationFrame(() => {
+        wave.classList.add('animate');
+        setTimeout(() => wave.remove(), 700);
+      });
+    }, i * 100);
+  }
+}
+
+// ===================== FLOW CANVAS =====================
+const flowCanvas = document.getElementById('flowCanvas');
+const fCtx = flowCanvas.getContext('2d');
+let pulses = [];
+
+function resizeFlowCanvas() {
+  flowCanvas.width = flowCanvas.offsetWidth * window.devicePixelRatio;
+  flowCanvas.height = flowCanvas.offsetHeight * window.devicePixelRatio;
+  fCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+}
+resizeFlowCanvas();
+window.addEventListener('resize', resizeFlowCanvas);
+
+function addFlowPulse() {
+  pulses.push({ x: 0, speed: 2 + Math.random() * 2, alpha: 1, color: `hsl(${140 + Math.random()*30}, 60%, 55%)` });
+}
+
+function drawFlowCanvas() {
+  const w = flowCanvas.offsetWidth;
+  const h = flowCanvas.offsetHeight;
+  fCtx.clearRect(0, 0, w, h);
+
+  // Background track
+  fCtx.beginPath();
+  fCtx.moveTo(0, h/2);
+  fCtx.lineTo(w, h/2);
+  fCtx.strokeStyle = 'rgba(196,180,154,0.3)';
+  fCtx.lineWidth = 2;
+  fCtx.stroke();
+
+  // Draw mat icon
+  fCtx.fillStyle = 'rgba(74,140,111,0.6)';
+  fCtx.fillRect(0, h/2 - 10, 20, 20);
+  fCtx.fillStyle = 'rgba(91,141,184,0.6)';
+  fCtx.fillRect(w - 20, h/2 - 14, 20, 28);
+
+  // Pulses
+  pulses = pulses.filter(p => p.alpha > 0.01);
+  pulses.forEach(p => {
+    fCtx.beginPath();
+    fCtx.arc(p.x, h/2, 5, 0, Math.PI * 2);
+    fCtx.fillStyle = p.color.replace(')', `, ${p.alpha})`).replace('hsl', 'hsla');
+    fCtx.fill();
+    // Trail
+    fCtx.beginPath();
+    fCtx.moveTo(Math.max(0, p.x - 20), h/2);
+    fCtx.lineTo(p.x, h/2);
+    const grad = fCtx.createLinearGradient(Math.max(0, p.x - 20), 0, p.x, 0);
+    grad.addColorStop(0, 'transparent');
+    grad.addColorStop(1, p.color.replace(')', `, ${p.alpha * 0.5})`).replace('hsl', 'hsla'));
+    fCtx.strokeStyle = grad;
+    fCtx.lineWidth = 3;
+    fCtx.stroke();
+    p.x += p.speed;
+    if (p.x > w) p.alpha -= 0.1;
+  });
+
+  requestAnimationFrame(drawFlowCanvas);
+}
+drawFlowCanvas();
+
+// ===================== BACKGROUND PARTICLES =====================
+const pCanvas = document.getElementById('particleCanvas');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+let energyParticles = [];
+
+function resizeParticle() {
+  pCanvas.width = window.innerWidth;
+  pCanvas.height = window.innerHeight;
+}
+resizeParticle();
+window.addEventListener('resize', resizeParticle);
+
+// Ambient floating particles
+for (let i = 0; i < 30; i++) {
+  particles.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 2 + 0.5,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+    alpha: Math.random() * 0.4 + 0.1,
+    color: Math.random() > 0.5 ? [74,140,111] : [91,141,184]
+  });
+}
+
+function addEnergyParticle() {
+  const hero = document.getElementById('hero');
+  const mat = document.getElementById('matTop').getBoundingClientRect();
+  for (let i = 0; i < 8; i++) {
+    energyParticles.push({
+      x: mat.left + mat.width/2 + (Math.random()-0.5)*60,
+      y: mat.top + mat.height/2 + (Math.random()-0.5)*30,
+      vx: (Math.random()-0.5) * 3,
+      vy: -(Math.random() * 3 + 1),
+      r: Math.random() * 3 + 1,
+      alpha: 1,
+      color: [255, 200 + Math.random()*55, 40]
+    });
+  }
+}
+
+function drawParticles() {
+  pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+  particles.forEach(p => {
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${p.alpha})`;
+    pCtx.fill();
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = window.innerWidth;
+    if (p.x > window.innerWidth) p.x = 0;
+    if (p.y < 0) p.y = window.innerHeight;
+    if (p.y > window.innerHeight) p.y = 0;
+  });
+
+  energyParticles = energyParticles.filter(p => p.alpha > 0.02);
+  energyParticles.forEach(p => {
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${p.alpha})`;
+    pCtx.fill();
+    // Glow
+    pCtx.beginPath();
+    pCtx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+    pCtx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${p.alpha * 0.15})`;
+    pCtx.fill();
+    p.x += p.vx; p.y += p.vy;
+    p.vy -= 0.05;
+    p.alpha -= 0.025;
+  });
+
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ===================== SCROLL ANIMATIONS =====================
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// ===================== CONTINUOUS AMBIENT FLOW =====================
+setInterval(() => {
+  if (Math.random() > 0.7) addFlowPulse();
+}, 800);
+</script>
+</body>
+</html>
